@@ -215,10 +215,7 @@ class WeigandTranslator:
         b = bits[18:36].count('1') + 1
         parity_back = b % 2
         print(f"Parity bits should be %d and %d" % (parity_front, parity_back))
-        if parity_front == 1:
-            bits = '1' + bits[1:]
-        if parity_back == 1:
-            bits = bits[:-1] + '1'
+        bits = f"{parity_front}{bits[1:-1]}{parity_back}"
         return bits    
     
     def Receive(self, timeout):

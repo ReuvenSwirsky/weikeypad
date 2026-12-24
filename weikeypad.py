@@ -210,7 +210,7 @@ class WeigandTranslator:
     def CalculateParity(self, bits):
         value = int(bits[:-1], 2)                # don't look at the last bit when calculating value
         print(f"Value = %s" % (hex(value)))
-        a = bits[1:18].count('1')
+        a = bits[1:19].count('1')
         parity_front = a % 2
         b = bits[18:36].count('1') + 1
         parity_back = b % 2
@@ -277,7 +277,7 @@ class WeigandTranslator:
         elif len(bits) == 37:
             value = int(bits[:-1], 2)                # don't look at the last bit when calculating value
             print(f"Value = %s" % (hex(value)))
-            a = bits[1:18].count('1')
+            a = bits[1:19].count('1')
             parity_front = a % 2
             b = bits[18:36].count('1') + 1
             parity_back = b % 2
